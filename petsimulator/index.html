@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pup Simulator</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <p id="fun-fact" class="fun-fact" aria-live="polite"><span class="fact-label">🐾 Fun fact:</span> <span class="fact-text"></span></p>
+
+      <nav id="species-tabs" class="species-tabs" role="tablist" aria-label="Pick your pets">
+        <button role="tab" data-species="dog">🐶 Dogs</button>
+        <button role="tab" data-species="cat">🐱 Cats</button>
+        <button role="tab" data-species="parrot">🦜 Parrots</button>
+        <button role="tab" data-species="gerbil">🐹 Gerbils</button>
+      </nav>
+
+      <div id="dog-app">
+      <header class="topbar">
+        <div class="title">
+          <span id="pet-name">Pup</span>
+          <span id="pet-breed" class="chip breed">Breed</span>
+          <span id="pet-stage" class="chip stage">Puppy</span>
+          <div id="pet-blurb" class="blurb"></div>
+        </div>
+        <div class="topright">
+          <div id="clock" class="clock" title="Time in the yard (a day lasts 24 minutes)"></div>
+          <div id="pet-age" class="age"></div>
+        </div>
+      </header>
+
+      <nav id="roster" class="roster" aria-label="Your dogs"></nav>
+
+      <div class="scene-wrap">
+        <svg id="scene" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your dog in the backyard">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop id="sky-top" offset="0" stop-color="#6fc3ff" />
+              <stop id="sky-bot" offset="1" stop-color="#d6f0ff" />
+            </linearGradient>
+          </defs>
+
+          <rect width="800" height="400" fill="url(#sky)" />
+          <g id="stars"></g>
+          <circle id="sun" cx="660" cy="80" r="34" fill="#ffd54a" />
+          <g id="moon">
+            <circle cx="660" cy="80" r="26" fill="#f4f1de" />
+            <circle cx="652" cy="74" r="5" fill="#dedac4" />
+            <circle cx="668" cy="90" r="4" fill="#dedac4" />
+          </g>
+
+          <g transform="translate(0 70)"><g class="cloud" style="animation-delay:-20s">
+            <ellipse cx="0" cy="0" rx="42" ry="16" /><ellipse cx="22" cy="-10" rx="28" ry="18" /><ellipse cx="-20" cy="-6" rx="22" ry="14" />
+          </g></g>
+          <g transform="translate(0 120)"><g class="cloud" style="animation-delay:-65s; animation-duration:130s">
+            <ellipse cx="0" cy="0" rx="34" ry="12" /><ellipse cx="18" cy="-8" rx="22" ry="14" />
+          </g></g>
+          <g transform="translate(0 50)"><g class="cloud" style="animation-delay:-95s; animation-duration:110s">
+            <ellipse cx="0" cy="0" rx="30" ry="11" /><ellipse cx="-16" cy="-7" rx="18" ry="12" />
+          </g></g>
+
+          <path d="M0 300 Q 120 230 260 290 T 520 280 T 800 270 V 340 H0Z" fill="#9bd57f" />
+          <path d="M0 318 Q 200 272 400 310 T 800 302 V 340 H0Z" fill="#86c96b" />
+          <rect y="330" width="800" height="70" fill="#6cbf55" />
+          <rect y="330" width="800" height="5" fill="#5aad45" />
+          <g fill="#5aad45">
+            <path d="M250 360 l4 -10 l3 10 l3 -8 l3 8z" />
+            <path d="M520 375 l4 -10 l3 10 l3 -8 l3 8z" />
+            <path d="M680 352 l4 -10 l3 10 l3 -8 l3 8z" />
+            <path d="M120 380 l4 -10 l3 10 l3 -8 l3 8z" />
+          </g>
+
+          <!-- Doghouse -->
+          <g id="yard-house" transform="translate(80 330)">
+            <rect x="-56" y="-92" width="112" height="92" fill="#c8673f" />
+            <path d="M-56 -60 H56 M-56 -30 H56" stroke="#b25a36" stroke-width="2" />
+            <path d="M-70 -86 L0 -142 L70 -86 Z" fill="#8a3b22" />
+            <path d="M-26 0 V-42 A26 26 0 0 1 26 -42 V0 Z" fill="#3b1f14" />
+            <rect x="-30" y="-84" width="60" height="18" rx="4" fill="#f6e3c5" />
+            <text id="house-name" x="0" y="-71" text-anchor="middle" font-size="12" font-weight="700" fill="#6b3a1f">Pup</text>
+          </g>
+
+          <g id="park" class="hidden"></g>
+
+          <g id="props"></g>
+
+          <g id="dogs"></g>
+
+          <g id="fx"></g>
+          <rect id="night-shade" width="800" height="400" fill="#0b1335" opacity="0" pointer-events="none" />
+
+          <g id="overlays"></g>
+        </svg>
+        <div id="toast"></div>
+        <button id="night-btn" class="night-btn hidden"></button>
+        <div id="sleep-fade" class="sleep-fade"></div>
+      </div>
+
+      <section class="panel">
+        <div class="card">
+          <h2>Needs</h2>
+          <div class="stat" data-stat="food"><span>🍖 Food</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+          <div class="stat" data-stat="energy"><span>⚡ Energy</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+          <div class="stat" data-stat="fun"><span>🎾 Fun</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+          <div class="stat" data-stat="hygiene"><span>🫧 Clean</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+          <div class="stat" data-stat="health"><span>❤️ Health</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+        </div>
+
+        <div class="card">
+          <h2>Care</h2>
+          <div class="actions">
+            <button data-action="feed">🍖<span>Feed</span></button>
+            <button data-action="play">🎾<span>Fetch</span></button>
+            <button data-action="walk">🦮<span>Walk</span></button>
+            <button data-action="bath">🛁<span>Bath</span></button>
+            <button data-action="pet">✋<span>Pet</span></button>
+            <button data-action="sleep" id="sleep-btn">💤<span>Sleep</span></button>
+            <button data-action="together" id="together-btn" class="together-btn">🐕<span>Play together</span></button>
+            <button data-action="place" id="place-btn" class="together-btn">🏠<span>Take inside</span></button>
+          </div>
+        </div>
+
+        <div class="card trick">
+          <h2>Tricks</h2>
+          <div id="trick-list" class="trick-list" role="radiogroup" aria-label="Pick a trick"></div>
+          <div class="trick-main">
+            <button data-action="trick" id="trick-btn" class="trick-btn">🤸 Try a backflip</button>
+            <div class="trick-info">
+              <div class="trick-row"><span id="skill-label">Backflip skill</span><b id="skill-val">10%</b></div>
+              <div class="bar"><div class="fill skill" id="skill-fill"></div></div>
+              <div class="record" id="trick-record">Landed 0 · Flopped 0</div>
+              <div class="dex" id="dex-row" title="Dexterity grows as a dog learns, masters and lands more tricks. Higher dexterity makes every trick cost less energy.">
+                <span>💪 Dexterity <b id="dex-val">0</b></span>
+                <span id="dex-effect" class="dex-effect"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <button id="rehome" class="link">Find a new home for this dog</button>
+      </footer>
+      </div>
+
+      <div id="critter-app" class="hidden">
+        <header class="topbar">
+          <div class="title">
+            <span id="c-name">Pet</span>
+            <span id="c-variant" class="chip breed"></span>
+            <div id="c-blurb" class="blurb"></div>
+          </div>
+          <div class="topright">
+            <div id="c-clock" class="clock" title="Time of day (a day lasts 24 minutes)"></div>
+            <div id="c-age" class="age"></div>
+          </div>
+        </header>
+
+        <nav id="c-roster" class="roster" aria-label="Your pets"></nav>
+
+        <div class="scene-wrap">
+          <svg id="c-scene" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your pets at home">
+            <defs>
+              <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop id="c-sky-top" offset="0" stop-color="#6fc3ff" />
+                <stop id="c-sky-bot" offset="1" stop-color="#d6f0ff" />
+              </linearGradient>
+            </defs>
+            <g id="c-home"></g>
+            <g id="c-props"></g>
+            <g id="c-pets"></g>
+            <g id="c-front" pointer-events="none"></g>
+            <g id="c-fx"></g>
+            <rect id="c-shade" width="800" height="400" fill="#0b1335" opacity="0" pointer-events="none" />
+            <g id="c-overlays"></g>
+          </svg>
+          <div id="c-toast" class="toast"></div>
+          <div id="c-empty" class="c-empty hidden"><button id="c-empty-adopt" class="primary">＋ Adopt your first one</button></div>
+        </div>
+
+        <section class="panel">
+          <div class="card">
+            <h2>Needs</h2>
+            <div class="stat" data-stat="food"><span>🍽️ Food</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+            <div class="stat" data-stat="energy"><span>⚡ Energy</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+            <div class="stat" data-stat="fun"><span>🎾 Fun</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+            <div class="stat" data-stat="hygiene"><span>🫧 Clean</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+            <div class="stat" data-stat="health"><span>❤️ Health</span><div class="bar"><div class="fill"></div></div><span class="val"></span></div>
+          </div>
+          <div class="card">
+            <h2>Care</h2>
+            <div id="c-actions" class="actions"></div>
+          </div>
+          <div class="card trick">
+            <h2 id="c-special-title"></h2>
+            <div id="c-special"></div>
+          </div>
+        </section>
+
+        <footer>
+          <button id="c-rehome" class="link"></button>
+        </footer>
+      </div>
+    </div>
+
+    <div id="adopt" class="modal hidden">
+      <form class="card setup-card" id="adopt-form">
+        <h1 id="adopt-title">A dog needs a home! 🐾</h1>
+        <svg id="adopt-preview" viewBox="-120 -165 240 180" aria-hidden="true"></svg>
+        <p id="adopt-blurb" class="adopt-blurb"></p>
+        <label class="field">
+          <span>Name</span>
+          <input id="name-input" maxlength="16" autocomplete="off" required />
+        </label>
+        <button type="submit" class="primary">Adopt!</button>
+        <div class="adopt-row">
+          <button type="button" id="reroll" class="secondary">🎲 Meet another dog</button>
+          <button type="button" id="adopt-cancel" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+    <div id="c-adopt" class="modal hidden">
+      <form class="card setup-card" id="c-adopt-form">
+        <h1 id="c-adopt-title">A pet needs a home!</h1>
+        <svg id="c-adopt-preview" class="adopt-preview" viewBox="-110 -140 220 165" aria-hidden="true"></svg>
+        <p id="c-adopt-blurb" class="adopt-blurb"></p>
+        <label class="field">
+          <span>Name</span>
+          <input id="c-name-input" maxlength="16" autocomplete="off" required />
+        </label>
+        <button type="submit" class="primary">Adopt!</button>
+        <div class="adopt-row">
+          <button type="button" id="c-reroll" class="secondary">🎲 Meet another</button>
+          <button type="button" id="c-adopt-cancel" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
