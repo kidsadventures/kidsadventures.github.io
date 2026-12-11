@@ -32,7 +32,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: petsimulator/package-lock.json
+          cache-dependency-path: |
+            petsimulator/package-lock.json
+            oceandive/package-lock.json
 
       # Build the pet game and publish it at /petsimulator/.
       - name: Build Pet Simulator
@@ -41,10 +43,19 @@ jobs:
           npm ci
           npm run build
 
-      - name: Add Pet Simulator to site
+      # Build Ocean Dive and publish it at /oceandive/.
+      - name: Build Ocean Dive
+        working-directory: oceandive
         run: |
-          sudo rm -rf _site/petsimulator
-          sudo cp -R petsimulator/dist _site/petsimulator
+          npm ci
+          npm run build
+
+      - name: Add games to site
+        run: |
+          for game in petsimulator oceandive; do
+            sudo rm -rf "_site/$game"
+            sudo cp -R "$game/dist" "_site/$game"
+          done
 
       - uses: actions/upload-pages-artifact@v3
         with:

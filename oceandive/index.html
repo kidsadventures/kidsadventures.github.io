@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean Dive</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐠</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <nav class="top">
+        <a href="../" class="home-link">← All games</a>
+        <div class="top-buttons">
+          <button id="mute-btn" class="icon-btn" aria-label="Sound on">🔊</button>
+          <button id="pause-btn" class="icon-btn" aria-label="Pause">⏸</button>
+        </div>
+      </nav>
+
+      <div id="hud" class="hud">
+        <div id="hearts" class="hearts" aria-label="Lives"></div>
+        <div class="air">
+          <span>🫧 Air</span>
+          <div class="bar"><div id="air-fill" class="fill"></div></div>
+        </div>
+        <div class="hud-right">
+          <span class="pill">Level <b id="level">1</b></span>
+          <span class="pill">✨ <b id="goal">0/0</b></span>
+          <span class="pill score">⭐ <b id="score">0</b></span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <canvas id="game" width="800" height="500" aria-label="Ocean Dive game"></canvas>
+        <div id="banner" class="banner"></div>
+
+        <div id="title-screen" class="screen">
+          <div class="screen-card">
+            <h1>🐠 Ocean Dive</h1>
+            <p class="lead">Steer your submarine, grab shells, starfish and pearls, and dive deeper into the ocean!</p>
+            <ul class="how">
+              <li><b>Move:</b> arrow keys / WASD, or hold and drag on the screen</li>
+              <li><b>Air:</b> swim up to the surface to fill your air</li>
+              <li><b>Watch out</b> for jellyfish and pufferfish</li>
+              <li><b>Find</b> a new sea creature on every level</li>
+            </ul>
+            <button id="play-btn" class="primary">Dive in! ▶</button>
+            <p id="best-line" class="best"></p>
+            <h2>Creatures found</h2>
+            <div id="dex" class="dex"></div>
+          </div>
+        </div>
+
+        <div id="over-screen" class="screen hidden">
+          <div class="screen-card">
+            <h1 id="over-title">Out of hearts!</h1>
+            <p class="big-score">⭐ <span id="final-score">0</span></p>
+            <p id="over-best" class="best"></p>
+            <p id="over-found" class="lead"></p>
+            <div class="row">
+              <button id="again-btn" class="primary">Dive again ▶</button>
+              <button id="menu-btn" class="secondary">Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pause-screen" class="screen hidden">
+          <div class="screen-card small">
+            <h1>Paused</h1>
+            <button id="resume-btn" class="primary">Keep swimming ▶</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Tip: press <kbd>P</kbd> to pause.</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
