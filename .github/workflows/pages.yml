@@ -35,6 +35,7 @@ jobs:
           cache-dependency-path: |
             petsimulator/package-lock.json
             oceandive/package-lock.json
+            wiggleworms/package-lock.json
 
       # Build the pet game and publish it at /petsimulator/.
       - name: Build Pet Simulator
@@ -50,9 +51,16 @@ jobs:
           npm ci
           npm run build
 
+      # Build Wiggle Worms and publish it at /wiggleworms/.
+      - name: Build Wiggle Worms
+        working-directory: wiggleworms
+        run: |
+          npm ci
+          npm run build
+
       - name: Add games to site
         run: |
-          for game in petsimulator oceandive; do
+          for game in petsimulator oceandive wiggleworms; do
             sudo rm -rf "_site/$game"
             sudo cp -R "$game/dist" "_site/$game"
           done

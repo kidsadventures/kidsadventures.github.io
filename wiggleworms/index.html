@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Wiggle Worms</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪱</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <nav class="top">
+        <a href="../" class="home-link">← All games</a>
+        <div class="top-buttons">
+          <button id="mute-btn" class="icon-btn" aria-label="Sound on">🔊</button>
+        </div>
+      </nav>
+
+      <div id="stage" class="stage">
+        <canvas id="game" aria-label="Wiggle Worms game"></canvas>
+
+        <div id="hud" class="hud hidden">
+          <div class="length">🪱 Length <b id="length">0</b></div>
+          <ol id="leaders" class="leaders" aria-label="Top worms"></ol>
+        </div>
+        <button id="boost-btn" class="boost-btn hidden" aria-label="Boost">⚡<span>Boost</span></button>
+        <div id="toast" class="toast"></div>
+
+        <div id="start-screen" class="screen">
+          <div class="screen-card">
+            <h1>🪱 Wiggle Worms</h1>
+            <p class="lead">Eat glowing seeds to grow the longest worm in the garden!</p>
+            <label class="field">
+              <span>Your worm's name</span>
+              <input id="name-input" maxlength="14" autocomplete="off" placeholder="Wiggles" />
+            </label>
+            <div class="skins" id="skins" role="radiogroup" aria-label="Pick your colours"></div>
+            <button id="play-btn" class="primary">Play ▶</button>
+            <ul class="how">
+              <li><b>Steer:</b> point with the mouse, or touch where you want to go</li>
+              <li><b>Boost:</b> hold the mouse button, <kbd>Space</kbd>, or the ⚡ button (it costs a little length)</li>
+              <li><b>Careful:</b> if your head bumps another worm, you pop into seeds!</li>
+              <li><b>Trick:</b> make other worms bump into <i>you</i> and eat their seeds</li>
+            </ul>
+            <p id="best-line" class="best"></p>
+          </div>
+        </div>
+
+        <div id="over-screen" class="screen hidden">
+          <div class="screen-card">
+            <h1>Pop! 💥</h1>
+            <p id="over-reason" class="lead"></p>
+            <p class="big-score">🪱 <span id="final-length">0</span></p>
+            <p id="over-best" class="best"></p>
+            <div class="row">
+              <button id="again-btn" class="primary">Play again ▶</button>
+              <button id="menu-btn" class="secondary">Change worm</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pause-screen" class="screen hidden">
+          <div class="screen-card small">
+            <h1>Paused</h1>
+            <button id="resume-btn" class="primary">Keep wiggling ▶</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Keyboard: <kbd>←</kbd> <kbd>→</kbd> to turn, <kbd>Space</kbd> to boost, <kbd>P</kbd> to pause.</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
